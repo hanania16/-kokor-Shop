@@ -1,4 +1,10 @@
-export default function Hero({ name, nameEn, tagline }) {
+interface HeroProps {
+  name: string;
+  nameEn: string;
+  tagline: string;
+}
+
+export default function Hero({ name, nameEn, tagline }: HeroProps) {
   return (
     <section id="home" className="hero">
       <div className="hero__content">

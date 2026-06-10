@@ -1,6 +1,12 @@
 import { useState } from 'react';
+import type { Testimonial } from '../types';
 
-function TestimonialCard({ testimonial, isActive }) {
+interface TestimonialCardProps {
+  testimonial: Testimonial;
+  isActive: boolean;
+}
+
+function TestimonialCard({ testimonial, isActive }: TestimonialCardProps) {
   return (
     <div className={`testimonial-card ${isActive ? 'testimonial-card--active' : ''}`}>
       <div className="testimonial-card__stars">
@@ -18,7 +24,11 @@ function TestimonialCard({ testimonial, isActive }) {
   );
 }
 
-export default function Testimonials({ testimonials }) {
+interface TestimonialsProps {
+  testimonials: Testimonial[];
+}
+
+export default function Testimonials({ testimonials }: TestimonialsProps) {
   const [activeIdx, setActiveIdx] = useState(0);
 
   return (

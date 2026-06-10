@@ -1,14 +1,13 @@
 import { useState, useEffect } from 'react';
+import type { NavLink } from '../types';
 
-const NAV_LINKS = [
-  { label: 'Home',         href: '#home' },
-  { label: 'About',        href: '#about' },
-  { label: 'Products',     href: '#products' },
-  { label: 'Testimonials', href: '#testimonials' },
-  { label: 'Contact',      href: '#contact' },
-];
+interface NavbarProps {
+  shopName: string;
+  shopNameEn: string;
+  navLinks: NavLink[];
+}
 
-export default function Navbar({ shopName, shopNameEn }) {
+export default function Navbar({ shopName, shopNameEn, navLinks }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -28,7 +27,7 @@ export default function Navbar({ shopName, shopNameEn }) {
       </a>
 
       <ul className="navbar__links">
-        {NAV_LINKS.map(link => (
+        {navLinks.map(link => (
           <li key={link.href}>
             <a href={link.href} className="navbar__link">{link.label}</a>
           </li>
@@ -47,7 +46,7 @@ export default function Navbar({ shopName, shopNameEn }) {
       </button>
 
       <div className={`navbar__drawer ${menuOpen ? 'navbar__drawer--open' : ''}`}>
-        {NAV_LINKS.map(link => (
+        {navLinks.map(link => (
           <a
             key={link.href}
             href={link.href}

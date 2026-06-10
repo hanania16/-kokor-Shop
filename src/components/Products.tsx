@@ -1,9 +1,11 @@
-// ─── Products.jsx ──────────────────────────────────────────────
-// Featured products section. Maps over products array and renders ProductCards.
-// Props: products (array of product objects)
-import ProductCard from './ProductCard.jsx';
+import ProductCard from './ProductCard';
+import type { Product } from '../types';
 
-export default function Products({ products }) {
+interface ProductsProps {
+  products: Product[];
+}
+
+export default function Products({ products }: ProductsProps) {
   return (
     <section id="products" className="products">
       <div className="container">
@@ -14,10 +16,8 @@ export default function Products({ products }) {
           Available until sold out — arrive early!
         </p>
 
-        {/* Grid of ProductCard components — props passed per item */}
         <div className="products__grid">
           {products.map(product => (
-            // Key prop is required when mapping over lists in React
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
@@ -29,7 +29,6 @@ export default function Products({ products }) {
         </p>
       </div>
 
-      {/* Wave into counter section */}
       <div className="section__wave section__wave--cream">
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
           <path d="M0,20 C360,60 1080,0 1440,40 L1440,60 L0,60 Z" fill="#F7EDD8" />

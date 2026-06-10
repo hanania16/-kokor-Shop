@@ -1,7 +1,10 @@
-// ─── Footer.jsx ────────────────────────────────────────────────
-// Site footer with contact info, map placeholder, and social links.
-// Props: shopInfo { name, nameEn, address, phone, email, social }
-export default function Footer({ shopInfo }) {
+import type { ShopInfo } from '../types';
+
+interface FooterProps {
+  shopInfo: ShopInfo;
+}
+
+export default function Footer({ shopInfo }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
@@ -9,7 +12,6 @@ export default function Footer({ shopInfo }) {
       <div className="container">
         <div className="footer__grid">
 
-          {/* ── Brand column ── */}
           <div className="footer__brand">
             <p className="footer__brand-am">{shopInfo.name}</p>
             <p className="footer__brand-en">{shopInfo.nameEn}</p>
@@ -17,7 +19,6 @@ export default function Footer({ shopInfo }) {
               Addis Ababa's oldest clay-oven Kokor, baked fresh every morning
               since 1962.
             </p>
-            {/* Social links */}
             <div className="footer__social">
               <a href={shopInfo.social.instagram} className="footer__social-link" aria-label="Instagram">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -37,7 +38,6 @@ export default function Footer({ shopInfo }) {
             </div>
           </div>
 
-          {/* ── Contact column ── */}
           <div className="footer__contact">
             <h3 className="footer__heading">Find Us</h3>
             <ul className="footer__contact-list">
@@ -60,7 +60,6 @@ export default function Footer({ shopInfo }) {
             </ul>
           </div>
 
-          {/* ── Hours column ── */}
           <div className="footer__hours">
             <h3 className="footer__heading">Quick Links</h3>
             <ul className="footer__nav-list">
@@ -75,7 +74,6 @@ export default function Footer({ shopInfo }) {
           </div>
         </div>
 
-        {/* ── Bottom bar ── */}
         <div className="footer__bottom">
           <p>© {year} {shopInfo.nameEn}. Made with ❤️ in Addis Ababa.</p>
           <p>ቆቆር ቤት — ትውፊቱን እናጠብቃለን</p>

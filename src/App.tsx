@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { CartProvider } from './context/CartContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -6,8 +7,9 @@ import Products from './components/Products';
 import Counter from './components/Counter';
 import Testimonials from './components/Testimonials';
 import Footer from './components/Footer';
+import type { ShopInfo, Product, Testimonial, NavLink } from './types';
 
-const SHOP_INFO = {
+const SHOP_INFO: ShopInfo = {
   name: 'ቆቆር ቤት',
   nameEn: 'Kokor House',
   tagline: 'Addis Ababa\'s Finest Traditional Spiced Bread',
@@ -21,7 +23,15 @@ const SHOP_INFO = {
   },
 };
 
-const PRODUCTS = [
+const NAV_LINKS: NavLink[] = [
+  { label: 'Home',         href: '#home' },
+  { label: 'About',        href: '#about' },
+  { label: 'Products',     href: '#products' },
+  { label: 'Testimonials', href: '#testimonials' },
+  { label: 'Contact',      href: '#contact' },
+];
+
+const PRODUCTS: Product[] = [
   {
     id: 1,
     name: 'Classic ቆቆር',
@@ -64,7 +74,7 @@ const PRODUCTS = [
   },
 ];
 
-const TESTIMONIALS = [
+const TESTIMONIALS: Testimonial[] = [
   {
     id: 1,
     name: 'Hana Tesfaye',
@@ -97,14 +107,16 @@ export default function App() {
   }, []);
 
   return (
-    <div className="app">
-      <Navbar shopName={SHOP_INFO.name} shopNameEn={SHOP_INFO.nameEn} />
-      <Hero name={SHOP_INFO.name} nameEn={SHOP_INFO.nameEn} tagline={SHOP_INFO.tagline} />
-      <About shopName={SHOP_INFO.nameEn} />
-      <Products products={PRODUCTS} />
-      <Counter />
-      <Testimonials testimonials={TESTIMONIALS} />
-      <Footer shopInfo={SHOP_INFO} />
-    </div>
+    <CartProvider>
+      <div className="app">
+        <Navbar shopName={SHOP_INFO.name} shopNameEn={SHOP_INFO.nameEn} navLinks={NAV_LINKS} />
+        <Hero name={SHOP_INFO.name} nameEn={SHOP_INFO.nameEn} tagline={SHOP_INFO.tagline} />
+        <About shopName={SHOP_INFO.nameEn} />
+        <Products products={PRODUCTS} />
+        <Counter />
+        <Testimonials testimonials={TESTIMONIALS} />
+        <Footer shopInfo={SHOP_INFO} />
+      </div>
+    </CartProvider>
   );
 }

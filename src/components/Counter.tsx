@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 function ManualCounter() {
   const [loaves, setLoaves] = useState(1);
@@ -45,9 +45,58 @@ function ManualCounter() {
   );
 }
 
+function AnimatedStat({ value, label }: { value: string; label: string }) {
+  const numeric = parseInt(value.replace(/\D/g, ''), 10) || 0;
+  const hasPlus = value.includes('+');
+  const [display, setDisplay] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const counted = useRef(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !counted.current) {
+          counted.current = true;
+          const target = numeric;
+          const duration = 1500;
+          const step = Math.max(1, Math.floor(target / 60));
+          const interval = setInterval(() => {
+            setDisplay(prev => {
+              const next = prev + step;
+              if (next >= target) {
+                clearInterval(interval);
+                return target;
+              }
+              return next;
+            });
+          }, duration / (target / step));
+        }
+      },
+      { threshold: 0.5 }
+    );
+
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [numeric]);
+
+  return (
+    <div className="stat-counter" ref={ref}>
+      <span className="stat-counter__number">
+        {display.toLocaleString()}{hasPlus ? '+' : ''}
+      </span>
+      <span className="stat-counter__label">{label}</span>
+    </div>
+  );
+}
+
 export default function Counter() {
-  const STATS = [
-    { value: '12,400+', label: 'Loaves Sold' },
+  interface Stat {
+    value: string;
+    label: string;
+  }
+
+  const STATS: Stat[] = [
+    { value: '12400+', label: 'Loaves Sold' },
     { value: '3',       label: 'Generations' },
     { value: '98%',     label: 'Happy Customers' },
     { value: '7',       label: 'Days a Week' },
@@ -61,10 +110,7 @@ export default function Counter() {
 
         <div className="counter-section__stats">
           {STATS.map((s, i) => (
-            <div key={i} className="stat-counter">
-              <span className="stat-counter__number">{s.value}</span>
-              <span className="stat-counter__label">{s.label}</span>
-            </div>
+            <AnimatedStat key={i} value={s.value} label={s.label} />
           ))}
         </div>
 
