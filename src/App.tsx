@@ -109,12 +109,12 @@ export default function App() {
   return (
     <CartProvider>
       <div className="app">
-        <Navbar shopName={SHOP_INFO.name} shopNameEn={SHOP_INFO.nameEn} navLinks={NAV_LINKS} />
+        <Navbar shopName={SHOP_INFO.name} shopNameEn={SHOP_INFO.nameEn} navLinks={NAV_LINKS} products={PRODUCTS} />
         <Hero name={SHOP_INFO.name} nameEn={SHOP_INFO.nameEn} tagline={SHOP_INFO.tagline} />
         <About shopName={SHOP_INFO.nameEn} />
         <Products products={PRODUCTS} />
         <Counter />
-        <Testimonials testimonials={TESTIMONIALS} />
+        
         <Footer shopInfo={SHOP_INFO} />
       </div>
     </CartProvider>

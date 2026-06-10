@@ -48,5 +48,6 @@ export interface CartState {
 
 export type CartAction =
   | { type: 'ADD_ITEM'; productId: number }
+  | { type: 'DECREASE_ITEM'; productId: number }
   | { type: 'REMOVE_ITEM'; productId: number }
   | { type: 'CLEAR_CART' };

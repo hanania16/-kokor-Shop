@@ -18,6 +18,19 @@ function cartReducer(state: CartState, action: CartAction): CartState {
       }
       return { items: [...state.items, { productId: action.productId, quantity: 1 }] };
     }
+    case 'DECREASE_ITEM': {
+      const existing = state.items.find(i => i.productId === action.productId);
+      if (existing && existing.quantity <= 1) {
+        return { items: state.items.filter(i => i.productId !== action.productId) };
+      }
+      return {
+        items: state.items.map(i =>
+          i.productId === action.productId
+            ? { ...i, quantity: i.quantity - 1 }
+            : i
+        ),
+      };
+    }
     case 'REMOVE_ITEM':
       return { items: state.items.filter(i => i.productId !== action.productId) };
     case 'CLEAR_CART':
