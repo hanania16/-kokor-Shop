@@ -1,15 +1,12 @@
-// ─── App.jsx ───────────────────────────────────────────────────
-// Root component: assembles all sections and passes shared data via props.
 import { useEffect } from 'react';
-import Navbar from './components/Navbar.jsx';
-import Hero from './components/Hero.jsx';
-import About from './components/About.jsx';
-import Products from './components/Products.jsx';
-import Counter from './components/Counter.jsx';
-import Testimonials from './components/Testimonials.jsx';
-import Footer from './components/Footer.jsx';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import About from './components/About';
+import Products from './components/Products';
+import Counter from './components/Counter';
+import Testimonials from './components/Testimonials';
+import Footer from './components/Footer';
 
-// ── Shared data (passed as props to child components) ──────────
 const SHOP_INFO = {
   name: 'ቆቆር ቤት',
   nameEn: 'Kokor House',
@@ -49,7 +46,7 @@ const PRODUCTS = [
     id: 3,
     name: 'ቅመም ቆቆር',
     nameEn: 'Spiced Kokor',
-    description: 'For bold palates: loaded with korarima, cloves, and extra mitmita. A fiery twist on the classic that leaves a warm finish.',
+    description: 'For bold palates: loaded with korarima, cloves, and extra mitmita. A fiery twist on the classic.',
     price: '45 ETB',
     badge: 'Spicy 🌶',
     emoji: '🌶️',
@@ -72,7 +69,7 @@ const TESTIMONIALS = [
     id: 1,
     name: 'Hana Tesfaye',
     location: 'Bole, Addis Ababa',
-    text: 'Every weekend I walk 20 minutes just to get the Classic Kokor. The aroma alone is worth the trip. Nothing else in the city comes close.',
+    text: 'Every weekend I walk 20 minutes just to get the Classic Kokor. The aroma alone is worth the trip.',
     stars: 5,
     initial: 'H',
   },
@@ -88,44 +85,25 @@ const TESTIMONIALS = [
     id: 3,
     name: 'Sara Alemu',
     location: 'CMC, Addis Ababa',
-    text: 'The Sweet Kokor with a macchiato is a heavenly combination. Pure Addis comfort in every bite. I order a dozen every Sunday.',
+    text: 'The Sweet Kokor with a macchiato is a heavenly combination. Pure Addis comfort in every bite.',
     stars: 5,
     initial: 'S',
   },
 ];
 
-// ── Root App Component ─────────────────────────────────────────
 export default function App() {
-  // useEffect: dynamically update the browser tab title
   useEffect(() => {
     document.title = `${SHOP_INFO.nameEn} — ${SHOP_INFO.tagline}`;
-  }, []); // runs once on mount
+  }, []);
 
   return (
     <div className="app">
-      {/* Pass shop nav links via props */}
       <Navbar shopName={SHOP_INFO.name} shopNameEn={SHOP_INFO.nameEn} />
-
-      {/* Pass hero content via props */}
-      <Hero
-        name={SHOP_INFO.name}
-        nameEn={SHOP_INFO.nameEn}
-        tagline={SHOP_INFO.tagline}
-      />
-
-      {/* About section receives shop name */}
+      <Hero name={SHOP_INFO.name} nameEn={SHOP_INFO.nameEn} tagline={SHOP_INFO.tagline} />
       <About shopName={SHOP_INFO.nameEn} />
-
-      {/* Products section receives the products array via props */}
       <Products products={PRODUCTS} />
-
-      {/* Counter section — standalone state management demo */}
       <Counter />
-
-      {/* Testimonials section receives testimonials array */}
       <Testimonials testimonials={TESTIMONIALS} />
-
-      {/* Footer receives full shop info object */}
       <Footer shopInfo={SHOP_INFO} />
     </div>
   );
